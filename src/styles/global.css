@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-Tango: #F4722B;
+  --color-Akaroa: #D6C0A8;
+  --color-Tundora: #404040;
+}
