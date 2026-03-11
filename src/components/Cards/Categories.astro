@@ -1,0 +1,26 @@
+---
+interface Props {
+  categorie: {
+    idCategory: string;
+    strCategory: string;
+    strCategoryThumb: string;
+    strCategoryDescription: string;
+  };
+}
+
+const { categorie } = Astro.props;
+---
+
+<article class="bg-Tango p-5 rounded-2xl md:flex md:gap-3 md:items-center">
+  <img
+    src={categorie.strCategoryThumb}
+    alt={categorie.strCategory}
+    class="rounded md:w-80 object-contain"
+  />
+  <div>
+    <h2 class="text-amber-100 font-bold text-xl text-center italic underline md:text-start ">
+      {categorie.strCategory}
+    </h2>
+    <p class="text-Tundora font-semibold text-sm">{categorie.strCategoryDescription}</p>
+  </div>
+</article>
