@@ -11,8 +11,11 @@ interface Props {
 const { categorie } = Astro.props;
 ---
 
-<article class="bg-Tango p-5 rounded-2xl md:flex md:gap-3 md:items-center">
-  <a href=`/category/${categorie.strCategory}`>
+<article class="bg-Tango p-5 rounded-2xl hover:bg-Tango/80 cursor-pointer transition-all">
+  <a
+    href=`/category/${categorie.strCategory}`
+    class="md:flex md:gap-3 md:items-center"
+  >
     <img
       src={categorie.strCategoryThumb}
       alt={categorie.strCategory}
@@ -21,7 +24,7 @@ const { categorie } = Astro.props;
     />
     <div>
       <h2
-      transition:name={`title-${categorie.strCategory}`}
+        transition:name={`title-${categorie.strCategory}`}
         class="text-amber-100 font-bold text-xl text-center italic underline md:text-start"
       >
         {categorie.strCategory}

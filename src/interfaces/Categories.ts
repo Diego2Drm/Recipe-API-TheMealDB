@@ -1,4 +1,4 @@
-export interface Categorie {
+export interface Categories {
   idCategory: string
   strCategory: string
   strCategoryThumb: string

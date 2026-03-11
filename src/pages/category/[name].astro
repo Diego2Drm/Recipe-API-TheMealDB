@@ -2,7 +2,9 @@
 import type { GetStaticPaths } from "astro";
 import Layout from "../../layouts/Layout.astro";
 import BackArrow from "../../components/BackArrow.astro";
-import Header from "../../components/Header.astro";
+import type { Category } from "../../interfaces/Category";
+import CategoryCard from "../../components/Cards/CategoryCard.astro";
+import Grid from "../../components/Grid.astro";
 
 export const getStaticPaths = (async () => {
   const res = await fetch(
@@ -26,6 +28,12 @@ export const getStaticPaths = (async () => {
 
 const { name } = Astro.params;
 const { strCategoryThumb } = Astro.props;
+
+const res = await fetch(
+  `https://www.themealdb.com/api/json/v1/1/filter.php?c=${name}`,
+);
+
+const { meals } = (await res.json()) as Category;
 ---
 
 <Layout>
@@ -53,4 +61,13 @@ const { strCategoryThumb } = Astro.props;
       class="w-20 md:w-32 rounded-lg"
     />
   </section>
+
+  <h4
+    class="text-xl p-1 mt-3 text-Tundora font-semibold text-center bg-linear-65 from-Tango to-Akaroa rounded-xl"
+  >
+    {meals.length} Recipes
+  </h4>
+  <Grid>
+    {meals.map((meal) => <CategoryCard meal={meal} />)}
+  </Grid>
 </Layout>
