@@ -1,0 +1,61 @@
+---
+// category/details/[id].astro
+import type { GetStaticPaths } from "astro";
+import Layout from "../../../../layouts/Layout.astro";
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  // todas las categorías
+  const resCat = await fetch(
+    "https://www.themealdb.com/api/json/v1/1/categories.php",
+  );
+  const { categories } = await resCat.json();
+
+  // Para cada categoría, obtienes sus recetas
+  const allMeals: any[] = [];
+
+  for (const c of categories) {
+    const resMeals = await fetch(
+      `https://www.themealdb.com/api/json/v1/1/filter.php?c=${c.strCategory}`,
+    );
+    const { meals } = await resMeals.json();
+
+    allMeals.push(
+      ...meals.map((m: any) => ({ name: c.strCategory, id: m.idMeal })),
+    );
+  }
+
+  // Devuelves todas las rutas dinámicas de detalle
+  return allMeals.map((meal) => ({
+    params: { name: meal.name, id: meal.id },
+  }));
+};
+
+const { name, id } = Astro.params;
+
+const res = await fetch(
+  `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
+);
+const { meals } = await res.json();
+const meal = meals[0];
+---
+
+<Layout>
+  <h2 class="text-center text-3xl font-bold text-Akaroa">Category: {name}</h2>
+  <article
+    class="flex flex-col gap-3 my-5 p-5 bg-Akaroa border-4 border-Tango rounded-xl md:flex-row"
+  >
+    <img src={meal.strMealThumb} alt={meal.strMeal} class="rounded-lg" />
+    <div>
+      <h3 class="md:text-2xl">
+        <span class="text-Tundora font-bold italic underline mr-2">Recipe: </span>
+        {meal.strMeal}
+      </h3>
+      <p>
+        <span class="text-Tundora font-bold italic underline mr-2"
+          >Instructions:
+        </span>
+        {meal.strInstructions}
+      </p>
+    </div>
+  </article>
+</Layout>

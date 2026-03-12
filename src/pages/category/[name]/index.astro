@@ -1,10 +1,10 @@
 ---
 import type { GetStaticPaths } from "astro";
-import Layout from "../../layouts/Layout.astro";
-import BackArrow from "../../components/BackArrow.astro";
-import type { Category } from "../../interfaces/Category";
-import CategoryCard from "../../components/Cards/CategoryCard.astro";
-import Grid from "../../components/Grid.astro";
+import Layout from "../../../layouts/Layout.astro";
+import BackArrow from "../../../components/BackArrow.astro";
+import type { Category } from "../../../interfaces/Category";
+import CategoryCard from "../../../components/Cards/CategoryCard.astro";
+import Grid from "../../../components/Grid.astro";
 
 export const getStaticPaths = (async () => {
   const res = await fetch(
@@ -68,6 +68,6 @@ const { meals } = (await res.json()) as Category;
     {meals.length} Recipes
   </h4>
   <Grid>
-    {meals.map((meal) => <CategoryCard meal={meal} />)}
+    {meals.map((meal) => <CategoryCard meal={meal} name={name}/>)}
   </Grid>
 </Layout>
