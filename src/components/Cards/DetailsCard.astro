@@ -1,0 +1,62 @@
+---
+import type { Meal } from "../../interfaces/Meal";
+
+interface Props {
+  meal: Meal;
+}
+
+const { meal } = Astro.props;
+---
+
+<article
+  class="flex flex-col gap-8 my-5 p-5 bg-Akaroa border-4 border-Tango rounded-xl md:flex-row"
+>
+  <div class="w-1/2">
+    <h3 class="text-xl text-center font-bold text-Tundora md:text-2xl">
+      {meal.strMeal} -
+
+      <span>{meal.strArea}</span>
+    </h3>
+    <img src={meal.strMealThumb} alt={meal.strMeal} class="rounded-lg"
+    transition:name={`img-${meal.strMealThumb}`}
+    />
+  </div>
+
+  <div class="flex flex-col gap-3 md:w-1/2">
+    <p>
+      <span class="text-Tundora font-bold italic underline mr-2"
+        >Instructions: <br />
+      </span>
+      {meal.strInstructions}
+    </p>
+
+    <div class="md:flex md:justify-center gap-5">
+      <div>
+        <h4 class="text-Tundora font-bold italic underline mr-2">
+          Ingredients
+        </h4>
+        <ul class="list-inside list-disc">
+          {
+            meal.ingredients.map((ing, i) => (
+              <li>
+                {ing} - {meal.measures[i]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-Tundora font-bold italic underline mr-2">Measures</h4>
+        <ul class="list-disc list-inside">
+          {
+            meal.measures.map((ing, i) => (
+              <li>
+                {ing} - {meal.measures[i]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>

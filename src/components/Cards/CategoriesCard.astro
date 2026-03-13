@@ -1,6 +1,6 @@
 ---
 interface Props {
-  categorie: {
+  categories: {
     idCategory: string;
     strCategory: string;
     strCategoryThumb: string;
@@ -8,29 +8,29 @@ interface Props {
   };
 }
 
-const { categorie } = Astro.props;
+const { categories } = Astro.props;
 ---
 
 <article class="bg-Tango p-5 rounded-2xl hover:bg-Tango/80 cursor-pointer transition-all">
   <a
-    href=`/category/${categorie.strCategory}`
+    href=`/category/${categories.strCategory}`
     class="md:flex md:gap-3 md:items-center"
   >
     <img
-      src={categorie.strCategoryThumb}
-      alt={categorie.strCategory}
+      src={categories.strCategoryThumb}
+      alt={categories.strCategory}
       class="rounded md:w-80 object-contain"
-      transition:name={`img-${categorie.strCategoryThumb}`}
+      transition:name={`img-${categories.strCategoryThumb}`}
     />
     <div>
       <h2
-        transition:name={`title-${categorie.strCategory}`}
+        transition:name={`title-${categories.strCategory}`}
         class="text-amber-100 font-bold text-xl text-center italic underline md:text-start"
       >
-        {categorie.strCategory}
+        {categories.strCategory}
       </h2>
       <p class="text-Tundora font-semibold text-sm">
-        {categorie.strCategoryDescription}
+        {categories.strCategoryDescription}
       </p>
     </div>
   </a>

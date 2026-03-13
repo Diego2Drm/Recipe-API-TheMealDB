@@ -2,6 +2,14 @@
 // category/details/[id].astro
 import type { GetStaticPaths } from "astro";
 import Layout from "../../../../layouts/Layout.astro";
+import { normalizeMeal } from "../../../../utils/meal-utils";
+import DetailsCard from "../../../../components/Cards/DetailsCard.astro";
+import BackArrow from "../../../../components/BackArrow.astro";
+
+interface AllMeals {
+  name: string;
+  id: string;
+}
 
 export const getStaticPaths: GetStaticPaths = async () => {
   // todas las categorías
@@ -11,7 +19,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const { categories } = await resCat.json();
 
   // Para cada categoría, obtienes sus recetas
-  const allMeals: any[] = [];
+  const allMeals: AllMeals[] = [];
 
   for (const c of categories) {
     const resMeals = await fetch(
@@ -20,7 +28,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const { meals } = await resMeals.json();
 
     allMeals.push(
-      ...meals.map((m: any) => ({ name: c.strCategory, id: m.idMeal })),
+      ...meals.map((m: { name: string; idMeal: string }) => ({
+        name: c.strCategory,
+        id: m.idMeal,
+      })),
     );
   }
 
@@ -36,26 +47,18 @@ const res = await fetch(
   `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
 );
 const { meals } = await res.json();
-const meal = meals[0];
+const meal = normalizeMeal(meals[0]);
 ---
 
 <Layout>
-  <h2 class="text-center text-3xl font-bold text-Akaroa">Category: {name}</h2>
-  <article
-    class="flex flex-col gap-3 my-5 p-5 bg-Akaroa border-4 border-Tango rounded-xl md:flex-row"
+  <button
+    onclick="history.back()"
+    class="flex gap-1 font-bold text-Akaroa bg-Tango py2 px-3 rounded-lg hover:text-Tango hover:bg-Akaroa transition-all cursor-pointer mn-2"
   >
-    <img src={meal.strMealThumb} alt={meal.strMeal} class="rounded-lg" />
-    <div>
-      <h3 class="md:text-2xl">
-        <span class="text-Tundora font-bold italic underline mr-2">Recipe: </span>
-        {meal.strMeal}
-      </h3>
-      <p>
-        <span class="text-Tundora font-bold italic underline mr-2"
-          >Instructions:
-        </span>
-        {meal.strInstructions}
-      </p>
-    </div>
-  </article>
+    <BackArrow />
+    Back
+  </button>
+
+  <h2 class="text-center text-3xl font-bold text-Akaroa">Category: {name}</h2>
+  <DetailsCard meal={meal} />
 </Layout>

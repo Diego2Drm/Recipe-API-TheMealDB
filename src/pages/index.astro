@@ -20,7 +20,7 @@ const { categories } = await res.json();
 	<section class="grid grid-cols-1 gap-5 md:my-5 lg:grid-cols-2">
 		{
 			categories.map((categorie: Categories) => (
-				<CategoriesCard categorie={categorie} />
+				<CategoriesCard categories={categorie} />
 			))
 		}
 	</section>
